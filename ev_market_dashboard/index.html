@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EV Market Performance & Insights</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf4ff;--muted:#9aabc3;--cyan:#38d6c5;--blue:#6b8cff;--line:#263650}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#162a46 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1250px;margin:auto;padding:28px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{background:linear-gradient(135deg,var(--cyan),#4779ff);color:#071421;border-radius:13px;padding:10px;font-size:22px}
+h1{font-size:clamp(23px,4vw,34px);margin:0}.sub{color:var(--muted);margin:5px 0 0}.tag{border:1px solid #31506a;border-radius:30px;padding:7px 12px;color:#aeece5;font-size:12px}
+.intro{margin:24px 0;background:linear-gradient(120deg,#12364a,#172c50);border:1px solid #27516b;padding:19px 21px;border-radius:17px}
+.intro strong{color:#7ce9dc}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:18px 0}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,button{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 13px;border-radius:10px;font:inherit}
+button{cursor:pointer;background:#1a5260;border-color:#287a7b}button:hover{filter:brightness(1.15)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.chart-card{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
+.metric small{color:var(--muted)}.metric strong{display:block;font-size:27px;margin:7px 0 2px}.metric span{color:var(--cyan);font-size:12px}
+.section-title{margin:27px 0 12px;font-size:19px}.charts{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.chart-card h3{font-size:15px;margin:0 0 14px}.canvas-wrap{height:260px;position:relative}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.insight h3{font-size:14px;margin:0 0 8px;color:#8fe8df}.insight p{margin:0;color:#c3d0e2;font-size:13px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}.table th{color:#9fb2cc;font-weight:600}
+.footer{margin-top:25px;color:#7f91aa;font-size:12px}.notice{color:#f4d38a}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.wrap{padding:20px 14px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">⚡</div><div><h1>Electric Vehicle Market</h1><p class="sub">Performance & Insights Dashboard</p></div></div><div class="tag">DATA ANALYTICS • TABLEAU PROJECT</div></header>
+<section class="intro"><strong>Market intelligence at a glance</strong><br>Explore EV sales, manufacturer performance, battery technologies, driving range and customer satisfaction. Use the filters to compare vehicle segments and years.</section>
+<div class="filters">
+<div><label for="year">YEAR</label><select id="year"><option value="all">All years</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></div>
+<div><label for="category">VEHICLE CATEGORY</label><select id="category"><option value="all">All categories</option><option>Hatchback</option><option>Sedan</option><option>SUV</option><option>Two-wheeler</option><option>Bus</option><option>Truck</option></select></div>
+<div><label for="battery">BATTERY TYPE</label><select id="battery"><option value="all">All technologies</option><option>LFP</option><option>NMC</option><option>NCA</option><option>Sodium-Ion</option><option>Solid-State</option></select></div>
+<button id="reset">Reset filters</button><button id="download">Download data CSV</button>
+</div>
+<section class="grid">
+<div class="card metric"><small>Estimated EV sales</small><strong id="sales">—</strong><span>Illustrative dataset</span></div>
+<div class="card metric"><small>Average driving range</small><strong id="range">—</strong><span>km per charge</span></div>
+<div class="card metric"><small>Average customer rating</small><strong id="rating">—</strong><span>out of 5</span></div>
+<div class="card metric"><small>Manufacturers tracked</small><strong id="makers">—</strong><span>in sample dataset</span></div>
+</section>
+<h2 class="section-title">Market performance</h2>
+<section class="charts">
+<div class="chart-card"><h3>Annual EV sales trend</h3><div class="canvas-wrap"><canvas id="salesChart"></canvas></div></div>
+<div class="chart-card"><h3>Sales by vehicle category</h3><div class="canvas-wrap"><canvas id="categoryChart"></canvas></div></div>
+<div class="chart-card"><h3>Battery technology distribution</h3><div class="canvas-wrap"><canvas id="batteryChart"></canvas></div></div>
+<div class="chart-card"><h3>Average driving range by category</h3><div class="canvas-wrap"><canvas id="rangeChart"></canvas></div></div>
+</section>
+<h2 class="section-title">Manufacturer performance</h2>
+<div class="chart-card"><h3>Sales by manufacturer</h3><div class="canvas-wrap"><canvas id="makerChart"></canvas></div></div>
+<h2 class="section-title">Key insights</h2>
+<section class="insights">
+<div class="card insight"><h3>Category trends</h3><p id="insightCategory">—</p></div>
+<div class="card insight"><h3>Battery adoption</h3><p id="insightBattery">—</p></div>
+<div class="card insight"><h3>Customer experience</h3><p id="insightRating">—</p></div>
+</section>
+<h2 class="section-title">Filtered data sample</h2>
+<div class="card table-wrap"><table class="table"><thead><tr><th>Year</th><th>Manufacturer</th><th>Category</th><th>Battery</th><th>Sales</th><th>Range (km)</th><th>Rating</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="footer"><span class="notice">Academic demonstration:</span> This dashboard uses illustrative sample records created for demonstrating data analysis and visualization. Figures are not verified real-world market statistics. Replace the CSV with your approved project dataset before presenting factual market conclusions.</p>
+</main>
+<script>
+const data = [
+[2021,"Tata","SUV","LFP",42000,310,4.2],[2021,"MG","SUV","NMC",28000,340,4.1],[2021,"Hyundai","Sedan","NMC",18000,390,4.0],[2021,"Ather","Two-wheeler","LFP",32000,125,4.4],[2021,"BYD","Bus","LFP",6000,260,4.3],
+[2022,"Tata","Hatchback","LFP",51000,260,4.3],[2022,"MG","SUV","NMC",39000,360,4.2],[2022,"Hyundai","Sedan","NCA",25000,410,4.1],[2022,"Ather","Two-wheeler","LFP",47000,135,4.5],[2022,"BYD","Bus","LFP",9000,280,4.4],[2022,"Mahindra","SUV","NMC",22000,330,4.0],
+[2023,"Tata","SUV","LFP",78000,350,4.4],[2023,"MG","SUV","NMC",52000,390,4.2],[2023,"Hyundai","Sedan","NCA",34000,440,4.2],[2023,"Ather","Two-wheeler","LFP",63000,145,4.5],[2023,"BYD","Bus","LFP",14000,310,4.4],[2023,"Mahindra","Truck","NMC",12000,280,4.0],
+[2024,"Tata","Hatchback","LFP",92000,300,4.4],[2024,"MG","SUV","NMC",68000,420,4.3],[2024,"Hyundai","Sedan","NCA",46000,470,4.2],[2024,"Ather","Two-wheeler","LFP",81000,155,4.6],[2024,"BYD","Bus","LFP",19000,340,4.5],[2024,"Mahindra","SUV","NMC",39000,370,4.1],[2024,"Tesla","Sedan","NCA",31000,510,4.3],
+[2025,"Tata","SUV","LFP",115000,380,4.5],[2025,"MG","SUV","NMC",84000,450,4.3],[2025,"Hyundai","Sedan","NCA",59000,500,4.3],[2025,"Ather","Two-wheeler","LFP",99000,165,4.6],[2025,"BYD","Bus","Solid-State",25000,390,4.5],[2025,"Mahindra","Truck","Sodium-Ion",47000,320,4.2],[2025,"Tesla","Sedan","NCA",44000,550,4.4]
+].map(([year,manufacturer,category,battery,sales,range,rating])=>({year,manufacturer,category,battery,sales,range,rating}));
+const colors=['#38d6c5','#6b8cff','#f4bd65','#bd8cff','#ff8294','#7bd59a'];
+let charts={};
+const sum=a=>a.reduce((s,x)=>s+x,0), avg=a=>a.length?sum(a)/a.length:0, fmt=n=>Math.round(n).toLocaleString('en-IN');
+function group(rows,key,metric='sales'){return rows.reduce((o,r)=>(o[r[key]]=(o[r[key]]||0)+r[metric],o),{})}
+function draw(id,type,labels,values,label){if(charts[id])charts[id].destroy();charts[id]=new Chart(document.getElementById(id),{type,data:{labels,datasets:[{label,data:values,backgroundColor:colors,borderColor:'#38d6c5',borderWidth:2,borderRadius:6,tension:.35,fill:type==='line'?false:true}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#c8d6e9'}}},scales:type==='doughnut'?{}:{x:{ticks:{color:'#9aabc3'},grid:{color:'#263650'}},y:{ticks:{color:'#9aabc3'},grid:{color:'#263650'}}}}});}
+function update(){
+ const y=document.getElementById('year').value,c=document.getElementById('category').value,b=document.getElementById('battery').value;
+ const rows=data.filter(r=>(y==='all'||r.year==y)&&(c==='all'||r.category===c)&&(b==='all'||r.battery===b));
+ document.getElementById('sales').textContent=fmt(sum(rows.map(r=>r.sales)));
+ document.getElementById('range').textContent=rows.length?Math.round(avg(rows.map(r=>r.range)))+' km':'—';
+ document.getElementById('rating').textContent=rows.length?avg(rows.map(r=>r.rating)).toFixed(1)+'/5':'—';
+ document.getElementById('makers').textContent=new Set(rows.map(r=>r.manufacturer)).size;
+ const years=[2021,2022,2023,2024,2025], annual=years.map(yr=>sum(rows.filter(r=>r.year===yr).map(r=>r.sales)));
+ draw('salesChart','line',years,annual,'Sales');
+ const cats=group(rows,'category');draw('categoryChart','bar',Object.keys(cats),Object.values(cats),'Sales');
+ const bats=group(rows,'battery');draw('batteryChart','doughnut',Object.keys(bats),Object.values(bats),'Sales');
+ const catRanges=Object.keys(cats).map(k=>avg(rows.filter(r=>r.category===k).map(r=>r.range)));
+ draw('rangeChart','bar',Object.keys(cats),catRanges,'Average km');
+ const makers=group(rows,'manufacturer');draw('makerChart','bar',Object.keys(makers),Object.values(makers),'Sales');
+ const topCat=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0],topBat=Object.entries(bats).sort((a,b)=>b[1]-a[1])[0];
+ document.getElementById('insightCategory').textContent=topCat?`${topCat[0]} is the leading category in the currently selected records, with ${fmt(topCat[1])} sales.`:'No records match the filters.';
+ document.getElementById('insightBattery').textContent=topBat?`${topBat[0]} is the most represented battery type by sales in this filtered view.`:'No battery data available.';
+ document.getElementById('insightRating').textContent=rows.length?`The average customer rating in this view is ${avg(rows.map(r=>r.rating)).toFixed(2)} out of 5.`:'No customer ratings available.';
+ document.getElementById('rows').innerHTML=rows.slice(0,12).map(r=>`<tr><td>${r.year}</td><td>${r.manufacturer}</td><td>${r.category}</td><td>${r.battery}</td><td>${fmt(r.sales)}</td><td>${r.range}</td><td>${r.rating.toFixed(1)}</td></tr>`).join('')||'<tr><td colspan="7">No matching records</td></tr>';
+}
+['year','category','battery'].forEach(id=>document.getElementById(id).addEventListener('change',update));
+document.getElementById('reset').onclick=()=>{['year','category','battery'].forEach(id=>document.getElementById(id).value='all');update()};
+document.getElementById('download').onclick=()=>{const head='year,manufacturer,category,battery,sales,range_km,rating\n';const body=data.map(r=>Object.values(r).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head+body],{type:'text/csv'}));a.download='ev_market_sample_data.csv';a.click();URL.revokeObjectURL(a.href)};
+update();
+</script></body></html>
